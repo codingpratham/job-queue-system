@@ -1,0 +1,48 @@
+openapi: 3.0.0
+info:
+  title: Job Queue System API
+  description: API for managing a job queue using BullMQ and Redis.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+paths:
+  /job:
+    post:
+      summary: Add a new job to the queue
+      description: Enqueues a new job with a specified type and payload. The job will be processed by background workers.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - type
+                - payload
+              properties:
+                type:
+                  type: string
+                  description: The name or type of the job (e.g., 'email').
+                  example: email
+                payload:
+                  type: object
+                  description: The data payload required to process the job.
+                  example:
+                    to: "user@example.com"
+                    subject: "Welcome!"
+      responses:
+        '200':
+          description: Job successfully added to the queue
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Job added to queue"
+                  jobId:
+                    type: string
+                    description: The unique identifier of the added job.
+                    example: "1"
