@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev1": "npx tsc -b && node dist/worker.js",
-    "dev2": "npx tsc -b && node dist/index.js"
+    "build": "npx tsc -b",
+    "start": "concurrently \"node dist/index.js\" \"node dist/worker.js\"",
+    "dev": "concurrently \"tsx src/index.ts\" \"tsx src/worker.ts\""
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,7 @@
   "dependencies": {
     "@types/express": "^5.0.6",
     "bullmq": "^5.73.0",
+    "concurrently": "^10.0.4",
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "express-rate-limit": "^8.3.2",
