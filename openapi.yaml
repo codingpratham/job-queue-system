@@ -6,6 +6,8 @@ info:
 servers:
   - url: http://localhost:3000
     description: Local development server
+  - url: https://job-queue-system-sr2x.onrender.com/
+    description: production server
 paths:
   /job:
     post:
@@ -32,7 +34,7 @@ paths:
                     to: "user@example.com"
                     subject: "Welcome!"
       responses:
-        '200':
+        "200":
           description: Job successfully added to the queue
           content:
             application/json:
